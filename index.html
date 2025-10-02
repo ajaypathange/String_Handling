@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>String Handling</title>
+</head>
+<body>
+
+  <h2>String Handling</h2>
+  <label>Enter Name: </label>
+  <input type="text" id="name"><br><br>
+  <label>Enter Address: </label>
+  <input type="text" id="address"><br><br>
+  <button onclick="showOperations()">Submit</button>
+
+  <h3>Results:</h3>
+  <div id="output"></div>
+
+  <script>
+    function showOperations() {
+      let name = document.getElementById("name").value;
+      let address = document.getElementById("address").value;
+
+      let out = "";
+
+      // 1. Padding
+      out += "Name padded: " + name.padStart(10, "*") + "<br>";
+
+      // 2. Reverse
+      out += "Name reversed: " + [...name].reverse().join("") + "<br>";
+
+      // 3. Capitalize first letter
+      out += "Capitalize Name: " + name.charAt(0).toUpperCase() + name.slice(1) + "<br>";
+
+      // 4. String to Array
+      out += "Name as array: " + [...name] + "<br>";
+
+      // 5. Split with multiple delimiters
+      out += "Address split (comma/semicolon): " + address.split(/[,;]/) + "<br>";
+
+      // 6. includes()
+      out += "Name includes 'a': " + name.includes("a") + "<br>";
+
+      // 7. startsWith / endsWith
+      out += "Name starts with A: " + name.startsWith("A") + "<br>";
+      out += "Address ends with India: " + address.endsWith("India") + "<br>";
+
+      // 8. Replace
+      out += "Address replace 'Street' with 'St.': " + address.replace("Street", "St.") + "<br>";
+
+      document.getElementById("output").innerHTML = out;
+    }
+  </script>
+
+</body>
+</html>
